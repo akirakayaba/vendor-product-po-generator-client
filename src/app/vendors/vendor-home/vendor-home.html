@@ -1,0 +1,32 @@
+<mat-card>
+  <mat-card-content>
+    @if (hasVendorSelected() || isCreating()) {
+    <mat-card-title align="center" style="margin: 1rem">
+      {{ isCreating() ? 'Create Vendor' : 'Vendor Details' }}
+    </mat-card-title>
+    <app-vendor-details [vendor]="vendorInDetail()" (saved)="saveVendor($event)" (deleted)="deleteVendor($event)" (closed)="refresh()"/>
+    } @else {
+    <mat-card-title align="center" style="margin: 1rem">Vendors</mat-card-title>
+    <mat-list dense>
+      @for (vendor of vendors(); track $index) {
+      <mat-list-item (click)="selectVendor(vendor)">
+        {{ vendor.id }} - {{ vendor.name }}
+      </mat-list-item>
+      }
+    </mat-list>
+    }
+  </mat-card-content>
+
+  <button mat-fab color="primary" class="add-vendor-btn" (click)="startCreate()">
+    <mat-icon>add</mat-icon>
+  </button>
+
+  <style>
+    .add-vendor-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 1000;
+    }
+  </style>
+</mat-card>
