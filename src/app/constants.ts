@@ -10,3 +10,14 @@ type: '',
 email: '',
 };
 
+export const PRODUCT_DEFAULT = {
+  ID: '',
+  vendorId: 0,
+  name: '',
+  cost: 0,
+  msrp: 0,
+  rop: 0,
+  eoq: 0,
+  qoh: 0,
+  qoo: 0
+};
