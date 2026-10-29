@@ -21,6 +21,11 @@ export class HttpApiService<T> {
     return this.http.get<T>(`${this.apiURL()}/${this.endPoint}/${id}`);
   }
 
+  // GET /api/<endPoint>/vendor/<vendorId>  -> everything of that endpoint that belongs to a vendor
+  getAllByVendorId(vendorId: number): Observable<T[]> {
+    return this.http.get<T[]>(`${this.apiURL()}/${this.endPoint}/vendor/${vendorId}`);
+  }
+
   create(data: T): Observable<T> {
     return this.http.post<T>(`${this.apiURL()}/${this.endPoint}`, data);
   }
