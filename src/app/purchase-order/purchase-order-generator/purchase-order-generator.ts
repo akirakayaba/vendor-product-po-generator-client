@@ -43,6 +43,7 @@ export class PurchaseOrderGenerator implements OnInit {
   vendorProducts = signal<Product[]>([]);
   lineItems = signal<PurchaseOrderLineItem[]>([]); // rows of the "Products In Purchase Order" table
   poCreatedMessage = signal<string>('');
+  poCreatedId = signal<number>(0); // id of the last generated PO, used by the View PDF button
 
   tableColumns = ['productId', 'quantity', 'cost'];
 
@@ -140,9 +141,14 @@ export class PurchaseOrderGenerator implements OnInit {
         const poId = payload.id ?? (payload as any).ID;
         this.resetAll();
         this.poCreatedMessage.set(`PO #${poId} created at ${payload.date}`);
+        this.poCreatedId.set(poId);
       },
       error: e => console.log(e)
     });
+  }
+
+  viewPDF() {
+    window.open(`${this.purchaseOrderService.apiURL()}/po/pdf/${this.poCreatedId()}`);
   }
 
   // Clears the selected product, quantity and table (keeps the vendor)

@@ -1,0 +1,46 @@
+<table mat-table [dataSource]="purchaseOrderLineItems()">
+  <!-- Header -->
+  <tr mat-header-row *matHeaderRowDef="tableColumns; sticky: true"></tr>
+  <!-- Row Template -->
+  <tr mat-row *matRowDef="let item; columns: tableColumns"></tr>
+  <!-- Footer Row -->
+  <tr mat-footer-row *matFooterRowDef="tableColumns"></tr>
+
+  <!-- Product ID Column -->
+  <ng-container matColumnDef="productId">
+    <th mat-header-cell *matHeaderCellDef><div align="center">Product ID</div></th>
+    <td mat-cell *matCellDef="let item"><div align="center">{{ item.productId }}</div></td>
+    <td mat-footer-cell *matFooterCellDef></td>
+  </ng-container>
+
+  <!-- Product Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef><div align="center">Name</div></th>
+    <td mat-cell *matCellDef="let item"><div align="center">{{ productOf(item.productId).name }}</div></td>
+    <td mat-footer-cell *matFooterCellDef></td>
+  </ng-container>
+
+  <!-- Quantity Column -->
+  <ng-container matColumnDef="quantity">
+    <th mat-header-cell *matHeaderCellDef><div align="center">Quantity</div></th>
+    <td mat-cell *matCellDef="let item"><div align="center">{{ item.quantity }}</div></td>
+    <td mat-footer-cell *matFooterCellDef>
+      <div align="right">Subtotal</div>
+      <div align="right">Tax</div>
+      <div align="right"><strong>Total</strong></div>
+    </td>
+  </ng-container>
+
+  <!-- Cost Column -->
+  <ng-container matColumnDef="cost">
+    <th mat-header-cell *matHeaderCellDef><div align="right">Cost</div></th>
+    <td mat-cell *matCellDef="let item">
+      <div align="right">{{ lineCost(item) | currency : '$' }}</div>
+    </td>
+    <td mat-footer-cell *matFooterCellDef>
+      <div align="right">{{ subtotal() | currency : '$' }}</div>
+      <div align="right">{{ tax() | currency : '$' }}</div>
+      <div align="right"><strong>{{ total() | currency : '$' }}</strong></div>
+    </td>
+  </ng-container>
+</table>
